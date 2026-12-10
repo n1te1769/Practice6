@@ -128,5 +128,16 @@ namespace Practice7.Properties {
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
+        
+        /// <summary>
+        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap UjUGoTsQmgsOfGu4sVTbOuBRsure31C5NLbHtXJK37AfldIxHFtWoMpZTpy_LbRn7oHlW6s1CB2RAQu0IoC7861I {
+            get {
+                object obj = ResourceManager.GetObject("UjUGoTsQmgsOfGu4sVTbOuBRsure31C5NLbHtXJK37AfldIxHFtWoMpZTpy_LbRn7oHlW6s1CB2RAQu0I" +
+                        "oC7861I", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
     }
 }

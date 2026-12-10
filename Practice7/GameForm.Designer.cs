@@ -36,17 +36,17 @@
             MutagenLabel = new Label();
             MainTab = new TabControl();
             MainTabPage = new TabPage();
-            Earnedlabel = new Label();
+            EarnedLabel = new Label();
             ClicksLabel = new Label();
             IncomeLabel = new Label();
             ClickPowerLabel = new Label();
             TurtlePictureBox = new PictureBox();
             UpgradesTabPage = new TabPage();
-            label5 = new Label();
-            label4 = new Label();
-            label3 = new Label();
-            label2 = new Label();
-            label1 = new Label();
+            EnergyUpgradeInfoLabel = new Label();
+            TechUpgradeInfoLabel = new Label();
+            AutoUpgradeInfoLabel = new Label();
+            UpgradeSplinterInfoLabel = new Label();
+            UpgradeInfoLabel = new Label();
             EnergyUpgradeButton = new Button();
             TechUpgradeButton = new Button();
             AutoUpgradeButton = new Button();
@@ -54,30 +54,30 @@
             UpgradeButton = new Button();
             BossesTabPage = new TabPage();
             AttackButton = new Button();
-            progressBar1 = new ProgressBar();
-            label7 = new Label();
-            label6 = new Label();
-            pictureBox1 = new PictureBox();
+            BossProgressBar = new ProgressBar();
+            BossHealthLabel = new Label();
+            BossNameLabel = new Label();
+            BossPictureBox = new PictureBox();
             OrdersTabPage = new TabPage();
             RefreshOrdersButton = new Button();
-            label9 = new Label();
-            label8 = new Label();
-            listBox1 = new ListBox();
+            OrderRewardLabel = new Label();
+            DescriptionOrderLabel = new Label();
+            OrdersListBox = new ListBox();
             LaboratoryTabPage = new TabPage();
-            pictureBox2 = new PictureBox();
+            MutagenPictureBox = new PictureBox();
             SuperUpgradeButton = new Button();
             MutagenUpgradeButton = new Button();
-            label10 = new Label();
+            InfoLabLabel = new Label();
             Panel.SuspendLayout();
             MainTab.SuspendLayout();
             MainTabPage.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)TurtlePictureBox).BeginInit();
             UpgradesTabPage.SuspendLayout();
             BossesTabPage.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)BossPictureBox).BeginInit();
             OrdersTabPage.SuspendLayout();
             LaboratoryTabPage.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)MutagenPictureBox).BeginInit();
             SuspendLayout();
             // 
             // GameTimer
@@ -140,7 +140,7 @@
             // 
             // MainTabPage
             // 
-            MainTabPage.Controls.Add(Earnedlabel);
+            MainTabPage.Controls.Add(EarnedLabel);
             MainTabPage.Controls.Add(ClicksLabel);
             MainTabPage.Controls.Add(IncomeLabel);
             MainTabPage.Controls.Add(ClickPowerLabel);
@@ -153,14 +153,14 @@
             MainTabPage.Text = "Главная";
             MainTabPage.UseVisualStyleBackColor = true;
             // 
-            // Earnedlabel
+            // EarnedLabel
             // 
-            Earnedlabel.AutoSize = true;
-            Earnedlabel.Location = new Point(8, 260);
-            Earnedlabel.Name = "Earnedlabel";
-            Earnedlabel.Size = new Size(38, 15);
-            Earnedlabel.TabIndex = 4;
-            Earnedlabel.Text = "label4";
+            EarnedLabel.AutoSize = true;
+            EarnedLabel.Location = new Point(8, 260);
+            EarnedLabel.Name = "EarnedLabel";
+            EarnedLabel.Size = new Size(38, 15);
+            EarnedLabel.TabIndex = 4;
+            EarnedLabel.Text = "label4";
             // 
             // ClicksLabel
             // 
@@ -196,14 +196,15 @@
             TurtlePictureBox.Size = new Size(468, 554);
             TurtlePictureBox.TabIndex = 0;
             TurtlePictureBox.TabStop = false;
+            TurtlePictureBox.Click += TurtlePictureBox_Click;
             // 
             // UpgradesTabPage
             // 
-            UpgradesTabPage.Controls.Add(label5);
-            UpgradesTabPage.Controls.Add(label4);
-            UpgradesTabPage.Controls.Add(label3);
-            UpgradesTabPage.Controls.Add(label2);
-            UpgradesTabPage.Controls.Add(label1);
+            UpgradesTabPage.Controls.Add(EnergyUpgradeInfoLabel);
+            UpgradesTabPage.Controls.Add(TechUpgradeInfoLabel);
+            UpgradesTabPage.Controls.Add(AutoUpgradeInfoLabel);
+            UpgradesTabPage.Controls.Add(UpgradeSplinterInfoLabel);
+            UpgradesTabPage.Controls.Add(UpgradeInfoLabel);
             UpgradesTabPage.Controls.Add(EnergyUpgradeButton);
             UpgradesTabPage.Controls.Add(TechUpgradeButton);
             UpgradesTabPage.Controls.Add(AutoUpgradeButton);
@@ -217,50 +218,50 @@
             UpgradesTabPage.Text = "Улучшения";
             UpgradesTabPage.UseVisualStyleBackColor = true;
             // 
-            // label5
+            // EnergyUpgradeInfoLabel
             // 
-            label5.AutoSize = true;
-            label5.Location = new Point(89, 351);
-            label5.Name = "label5";
-            label5.Size = new Size(38, 15);
-            label5.TabIndex = 9;
-            label5.Text = "label5";
+            EnergyUpgradeInfoLabel.AutoSize = true;
+            EnergyUpgradeInfoLabel.Location = new Point(89, 351);
+            EnergyUpgradeInfoLabel.Name = "EnergyUpgradeInfoLabel";
+            EnergyUpgradeInfoLabel.Size = new Size(38, 15);
+            EnergyUpgradeInfoLabel.TabIndex = 9;
+            EnergyUpgradeInfoLabel.Text = "label5";
             // 
-            // label4
+            // TechUpgradeInfoLabel
             // 
-            label4.AutoSize = true;
-            label4.Location = new Point(89, 249);
-            label4.Name = "label4";
-            label4.Size = new Size(38, 15);
-            label4.TabIndex = 8;
-            label4.Text = "label4";
+            TechUpgradeInfoLabel.AutoSize = true;
+            TechUpgradeInfoLabel.Location = new Point(89, 249);
+            TechUpgradeInfoLabel.Name = "TechUpgradeInfoLabel";
+            TechUpgradeInfoLabel.Size = new Size(38, 15);
+            TechUpgradeInfoLabel.TabIndex = 8;
+            TechUpgradeInfoLabel.Text = "label4";
             // 
-            // label3
+            // AutoUpgradeInfoLabel
             // 
-            label3.AutoSize = true;
-            label3.Location = new Point(90, 164);
-            label3.Name = "label3";
-            label3.Size = new Size(38, 15);
-            label3.TabIndex = 7;
-            label3.Text = "label3";
+            AutoUpgradeInfoLabel.AutoSize = true;
+            AutoUpgradeInfoLabel.Location = new Point(90, 164);
+            AutoUpgradeInfoLabel.Name = "AutoUpgradeInfoLabel";
+            AutoUpgradeInfoLabel.Size = new Size(38, 15);
+            AutoUpgradeInfoLabel.TabIndex = 7;
+            AutoUpgradeInfoLabel.Text = "label3";
             // 
-            // label2
+            // UpgradeSplinterInfoLabel
             // 
-            label2.AutoSize = true;
-            label2.Location = new Point(90, 82);
-            label2.Name = "label2";
-            label2.Size = new Size(38, 15);
-            label2.TabIndex = 6;
-            label2.Text = "label2";
+            UpgradeSplinterInfoLabel.AutoSize = true;
+            UpgradeSplinterInfoLabel.Location = new Point(90, 82);
+            UpgradeSplinterInfoLabel.Name = "UpgradeSplinterInfoLabel";
+            UpgradeSplinterInfoLabel.Size = new Size(38, 15);
+            UpgradeSplinterInfoLabel.TabIndex = 6;
+            UpgradeSplinterInfoLabel.Text = "label2";
             // 
-            // label1
+            // UpgradeInfoLabel
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(90, 10);
-            label1.Name = "label1";
-            label1.Size = new Size(38, 15);
-            label1.TabIndex = 5;
-            label1.Text = "label1";
+            UpgradeInfoLabel.AutoSize = true;
+            UpgradeInfoLabel.Location = new Point(90, 10);
+            UpgradeInfoLabel.Name = "UpgradeInfoLabel";
+            UpgradeInfoLabel.Size = new Size(38, 15);
+            UpgradeInfoLabel.TabIndex = 5;
+            UpgradeInfoLabel.Text = "label1";
             // 
             // EnergyUpgradeButton
             // 
@@ -315,10 +316,10 @@
             // BossesTabPage
             // 
             BossesTabPage.Controls.Add(AttackButton);
-            BossesTabPage.Controls.Add(progressBar1);
-            BossesTabPage.Controls.Add(label7);
-            BossesTabPage.Controls.Add(label6);
-            BossesTabPage.Controls.Add(pictureBox1);
+            BossesTabPage.Controls.Add(BossProgressBar);
+            BossesTabPage.Controls.Add(BossHealthLabel);
+            BossesTabPage.Controls.Add(BossNameLabel);
+            BossesTabPage.Controls.Add(BossPictureBox);
             BossesTabPage.Location = new Point(4, 24);
             BossesTabPage.Name = "BossesTabPage";
             BossesTabPage.Padding = new Padding(3);
@@ -335,46 +336,47 @@
             AttackButton.TabIndex = 4;
             AttackButton.Text = "button1";
             AttackButton.UseVisualStyleBackColor = true;
+            AttackButton.Click += AttackButton_Click;
             // 
-            // progressBar1
+            // BossProgressBar
             // 
-            progressBar1.Location = new Point(496, 317);
-            progressBar1.Name = "progressBar1";
-            progressBar1.Size = new Size(100, 23);
-            progressBar1.TabIndex = 3;
+            BossProgressBar.Location = new Point(496, 317);
+            BossProgressBar.Name = "BossProgressBar";
+            BossProgressBar.Size = new Size(100, 23);
+            BossProgressBar.TabIndex = 3;
             // 
-            // label7
+            // BossHealthLabel
             // 
-            label7.AutoSize = true;
-            label7.Location = new Point(651, 306);
-            label7.Name = "label7";
-            label7.Size = new Size(38, 15);
-            label7.TabIndex = 2;
-            label7.Text = "label7";
+            BossHealthLabel.AutoSize = true;
+            BossHealthLabel.Location = new Point(651, 306);
+            BossHealthLabel.Name = "BossHealthLabel";
+            BossHealthLabel.Size = new Size(38, 15);
+            BossHealthLabel.TabIndex = 2;
+            BossHealthLabel.Text = "label7";
             // 
-            // label6
+            // BossNameLabel
             // 
-            label6.AutoSize = true;
-            label6.Location = new Point(545, 218);
-            label6.Name = "label6";
-            label6.Size = new Size(38, 15);
-            label6.TabIndex = 1;
-            label6.Text = "label6";
+            BossNameLabel.AutoSize = true;
+            BossNameLabel.Location = new Point(545, 218);
+            BossNameLabel.Name = "BossNameLabel";
+            BossNameLabel.Size = new Size(38, 15);
+            BossNameLabel.TabIndex = 1;
+            BossNameLabel.Text = "label6";
             // 
-            // pictureBox1
+            // BossPictureBox
             // 
-            pictureBox1.Location = new Point(812, 218);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(100, 50);
-            pictureBox1.TabIndex = 0;
-            pictureBox1.TabStop = false;
+            BossPictureBox.Location = new Point(812, 218);
+            BossPictureBox.Name = "BossPictureBox";
+            BossPictureBox.Size = new Size(100, 50);
+            BossPictureBox.TabIndex = 0;
+            BossPictureBox.TabStop = false;
             // 
             // OrdersTabPage
             // 
             OrdersTabPage.Controls.Add(RefreshOrdersButton);
-            OrdersTabPage.Controls.Add(label9);
-            OrdersTabPage.Controls.Add(label8);
-            OrdersTabPage.Controls.Add(listBox1);
+            OrdersTabPage.Controls.Add(OrderRewardLabel);
+            OrdersTabPage.Controls.Add(DescriptionOrderLabel);
+            OrdersTabPage.Controls.Add(OrdersListBox);
             OrdersTabPage.Location = new Point(4, 24);
             OrdersTabPage.Name = "OrdersTabPage";
             OrdersTabPage.Padding = new Padding(3);
@@ -392,38 +394,37 @@
             RefreshOrdersButton.Text = "button1";
             RefreshOrdersButton.UseVisualStyleBackColor = true;
             // 
-            // label9
+            // OrderRewardLabel
             // 
-            label9.AutoSize = true;
-            label9.Location = new Point(482, 272);
-            label9.Name = "label9";
-            label9.Size = new Size(38, 15);
-            label9.TabIndex = 2;
-            label9.Text = "label9";
+            OrderRewardLabel.AutoSize = true;
+            OrderRewardLabel.Location = new Point(482, 272);
+            OrderRewardLabel.Name = "OrderRewardLabel";
+            OrderRewardLabel.Size = new Size(0, 15);
+            OrderRewardLabel.TabIndex = 2;
             // 
-            // label8
+            // DescriptionOrderLabel
             // 
-            label8.AutoSize = true;
-            label8.Location = new Point(482, 222);
-            label8.Name = "label8";
-            label8.Size = new Size(38, 15);
-            label8.TabIndex = 1;
-            label8.Text = "label8";
+            DescriptionOrderLabel.AutoSize = true;
+            DescriptionOrderLabel.Location = new Point(482, 222);
+            DescriptionOrderLabel.Name = "DescriptionOrderLabel";
+            DescriptionOrderLabel.Size = new Size(0, 15);
+            DescriptionOrderLabel.TabIndex = 1;
             // 
-            // listBox1
+            // OrdersListBox
             // 
-            listBox1.FormattingEnabled = true;
-            listBox1.Location = new Point(641, 193);
-            listBox1.Name = "listBox1";
-            listBox1.Size = new Size(120, 94);
-            listBox1.TabIndex = 0;
+            OrdersListBox.FormattingEnabled = true;
+            OrdersListBox.Location = new Point(641, 193);
+            OrdersListBox.Name = "OrdersListBox";
+            OrdersListBox.Size = new Size(120, 94);
+            OrdersListBox.TabIndex = 0;
+            OrdersListBox.SelectedIndexChanged += OrderslistBox_SelectedIndexChanged;
             // 
             // LaboratoryTabPage
             // 
-            LaboratoryTabPage.Controls.Add(pictureBox2);
+            LaboratoryTabPage.Controls.Add(MutagenPictureBox);
             LaboratoryTabPage.Controls.Add(SuperUpgradeButton);
             LaboratoryTabPage.Controls.Add(MutagenUpgradeButton);
-            LaboratoryTabPage.Controls.Add(label10);
+            LaboratoryTabPage.Controls.Add(InfoLabLabel);
             LaboratoryTabPage.Location = new Point(4, 24);
             LaboratoryTabPage.Name = "LaboratoryTabPage";
             LaboratoryTabPage.Padding = new Padding(3);
@@ -432,13 +433,14 @@
             LaboratoryTabPage.Text = "Лаборатория";
             LaboratoryTabPage.UseVisualStyleBackColor = true;
             // 
-            // pictureBox2
+            // MutagenPictureBox
             // 
-            pictureBox2.Location = new Point(663, 200);
-            pictureBox2.Name = "pictureBox2";
-            pictureBox2.Size = new Size(100, 50);
-            pictureBox2.TabIndex = 3;
-            pictureBox2.TabStop = false;
+            MutagenPictureBox.InitialImage = Properties.Resources.UjUGoTsQmgsOfGu4sVTbOuBRsure31C5NLbHtXJK37AfldIxHFtWoMpZTpy_LbRn7oHlW6s1CB2RAQu0IoC7861I;
+            MutagenPictureBox.Location = new Point(561, 3);
+            MutagenPictureBox.Name = "MutagenPictureBox";
+            MutagenPictureBox.Size = new Size(515, 557);
+            MutagenPictureBox.TabIndex = 3;
+            MutagenPictureBox.TabStop = false;
             // 
             // SuperUpgradeButton
             // 
@@ -448,6 +450,7 @@
             SuperUpgradeButton.TabIndex = 2;
             SuperUpgradeButton.Text = "button2";
             SuperUpgradeButton.UseVisualStyleBackColor = true;
+            SuperUpgradeButton.Click += SuperUpgradeButton_Click;
             // 
             // MutagenUpgradeButton
             // 
@@ -457,15 +460,16 @@
             MutagenUpgradeButton.TabIndex = 1;
             MutagenUpgradeButton.Text = "button1";
             MutagenUpgradeButton.UseVisualStyleBackColor = true;
+            MutagenUpgradeButton.Click += MutagenUpgradeButton_Click;
             // 
-            // label10
+            // InfoLabLabel
             // 
-            label10.AutoSize = true;
-            label10.Location = new Point(90, 77);
-            label10.Name = "label10";
-            label10.Size = new Size(44, 15);
-            label10.TabIndex = 0;
-            label10.Text = "label10";
+            InfoLabLabel.AutoSize = true;
+            InfoLabLabel.Location = new Point(90, 77);
+            InfoLabLabel.Name = "InfoLabLabel";
+            InfoLabLabel.Size = new Size(44, 15);
+            InfoLabLabel.TabIndex = 0;
+            InfoLabLabel.Text = "label10";
             // 
             // GameForm
             // 
@@ -476,6 +480,7 @@
             Controls.Add(Panel);
             Name = "GameForm";
             Text = "Cowabunga Clicker!";
+            FormClosing += GameForm_FormClosing;
             Panel.ResumeLayout(false);
             Panel.PerformLayout();
             MainTab.ResumeLayout(false);
@@ -486,12 +491,12 @@
             UpgradesTabPage.PerformLayout();
             BossesTabPage.ResumeLayout(false);
             BossesTabPage.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)BossPictureBox).EndInit();
             OrdersTabPage.ResumeLayout(false);
             OrdersTabPage.PerformLayout();
             LaboratoryTabPage.ResumeLayout(false);
             LaboratoryTabPage.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
+            ((System.ComponentModel.ISupportInitialize)MutagenPictureBox).EndInit();
             ResumeLayout(false);
         }
 
@@ -509,7 +514,7 @@
         private TabPage OrdersTabPage;
         private TabPage LaboratoryTabPage;
         private PictureBox TurtlePictureBox;
-        private Label Earnedlabel;
+        private Label EarnedLabel;
         private Label ClicksLabel;
         private Label IncomeLabel;
         private Label ClickPowerLabel;
@@ -518,23 +523,23 @@
         private Button AutoUpgradeButton;
         private Button UpgradeSplinterButton;
         private Button UpgradeButton;
-        private Label label5;
-        private Label label4;
-        private Label label3;
-        private Label label2;
-        private Label label1;
+        private Label EnergyUpgradeInfoLabel;
+        private Label TechUpgradeInfoLabel;
+        private Label AutoUpgradeInfoLabel;
+        private Label UpgradeSplinterInfoLabel;
+        private Label UpgradeInfoLabel;
         private Button AttackButton;
-        private ProgressBar progressBar1;
-        private Label label7;
-        private Label label6;
-        private PictureBox pictureBox1;
+        private ProgressBar BossProgressBar;
+        private Label BossHealthLabel;
+        private Label BossNameLabel;
+        private PictureBox BossPictureBox;
         private Button RefreshOrdersButton;
-        private Label label9;
-        private Label label8;
-        private ListBox listBox1;
-        private PictureBox pictureBox2;
+        private Label OrderRewardLabel;
+        private Label DescriptionOrderLabel;
+        private ListBox OrdersListBox;
+        private PictureBox MutagenPictureBox;
         private Button SuperUpgradeButton;
         private Button MutagenUpgradeButton;
-        private Label label10;
+        private Label InfoLabLabel;
     }
 }

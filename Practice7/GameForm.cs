@@ -1,9 +1,4 @@
-using System;
-using System.IO;
 using System.Text.Json;
-using System.Windows.Forms;
-using System.Drawing;
-using System.Media;
 
 namespace Practice7
 {
@@ -13,10 +8,27 @@ namespace Practice7
 
         string savePath = "game.json";
 
-        SoundPlayer? player;
+        Boss[] bosses =
+    {
+             new Boss("Бибоп", 100, 100, 0, 0),
 
-        Size originalSize;
-        Point originalLocation;
+             new Boss("Рокстеди", 250, 200, 2, 0),
+
+             new Boss("Бакстер Стокман", 500, 350, 5, 0),
+
+             new Boss("Крэнг", 1000, 500, 10, 0),
+
+             new Boss("Шреддер", 2500, 1000, 20, 1)
+            };
+
+        Order[] orders =
+{
+            new Order("Запас пиццы", "Заработать 500 монет", 100, 0, 0),
+            new Order("Тренировка", "Совершить 100 кликов", 0, 2, 0),
+            new Order("Защита города", "Победить двух боссов", 0, 5, 0),
+            new Order("Технологический прорыв", "Купить три улучшения", 300, 0, 0),
+            new Order("Секретный заказ", "Победить Шреддера", 0, 0, 1),
+        };
 
         public GameForm()
         {
@@ -24,73 +36,43 @@ namespace Practice7
 
             TurtlePictureBox.Image = Properties.Resources.Leonardo;
 
-            originalSize = TurtlePictureBox.Size;
-            originalLocation = TurtlePictureBox.Location;
-
-            player = new SoundPlayer(Properties.Resources.ClickSound);
-
             GameTimer.Interval = 1000;
             GameTimer.Tick += GameTimer_Tick;
             GameTimer.Start();
         }
 
-        private void TurtlepictureBox_MouseDown(object sender, MouseEventArgs e)
-        {
-            TurtlePictureBox.Size = new Size(
-                originalSize.Width - 15,
-                originalSize.Height - 15
-            );
-
-            TurtlePictureBox.Location = new Point(
-                originalLocation.X + 7,
-                originalLocation.Y + 7
-            );
-
-            TurtlePictureBox.Image = Properties.Resources.LeonardoAttack;
-        }
-
-        private void TurtlepictureBox_MouseUp(object sender, MouseEventArgs e)
-        {
-            TurtlePictureBox.Size = originalSize;
-            TurtlePictureBox.Location = originalLocation;
-
-            TurtlePictureBox.Image = Properties.Resources.Leonardo;
-        }
-
-        private void Button_MouseEnter(object sender, EventArgs e)
-        {
-            Button button = (Button)sender;
-            button.BackColor = Color.DarkGreen;
-        }
-
-        private void Button_MouseLeave(object sender, EventArgs e)
-        {
-            Button button = (Button)sender;
-            button.BackColor = Color.ForestGreen;
-        }
-
         private void UpdateInterface()
         {
-            CoinsLabel.Text = "Монеты: " +
-                Math.Floor(game.Coins);
+            CoinsLabel.Text = "Монеты: " + Math.Floor(game.Coins);
 
-            ClickPowerLabel.Text = "За клик: " +
-                game.ClickPower;
+            MutagenLabel.Text = "Мутаген: " + game.Mutagen;
 
-            IncomeLabel.Text = "В секунду: " +
-                game.IncomePerSecond;
+            SuperMutagenLabel.Text = "Супермутаген: " + game.SuperMutagen;
 
-            PizzaButton.Text = "Пицца";
-            PizzaPriceLabel.Text = "Цена: " +
-                game.PizzaPrice;
+            ClickPowerLabel.Text = "Сила клика: " + GetClickPower();
 
-            TrainingButton.Text = "Тренировка";
-            TrainingPriceLabel.Text = "Цена: " +
-                game.TrainingPrice;
+            IncomeLabel.Text = "Доход в секунду: " + (GetIncome() * GetMultiplier()).ToString("F1");
 
-            TechButton.Text = "Технологии";
-            TechPriceLabel.Text = "Цена: " +
-                game.TechPrice;
+            ClicksLabel.Text = "Клики: " + game.Clicks;
+
+            EarnedLabel.Text = "Всего заработано: " + Math.Floor(game.TotalEarned);
+
+            UpgradeButton.Text = "Пицца - " + GetUpgradePrice(50, game.PizzaLevel, 1.5);
+            UpgradeSplinterButton.Text = "Тренировки - " + GetUpgradePrice(150, game.TrainingLevel, 1.7);
+            AutoUpgradeButton.Text = "Автосборщик - " + GetUpgradePrice(300, game.AutoLevel, 1.8);
+            TechUpgradeButton.Text = "Технологии - " + GetUpgradePrice(500, game.TechLevel, 2);
+            EnergyUpgradeButton.Text = "Энергия - " + GetUpgradePrice(10, game.EnergyLevel, 1.5)
+                + " мутагена";
+
+            MutagenUpgradeButton.Text = "Мутагенная сила - " + (5 * (game.MutagenLevel + 1)) +
+                " мутагена";
+            SuperUpgradeButton.Text = "Сверхмутация - " + (game.SuperLevel + 1) +
+                " супермутагена";
+            InfoLabLabel.Text = "Уровень мутагенной силы: " + game.MutagenLevel +
+                "\nУровень сверхмутации: " + game.SuperLevel;
+
+            UpdateBoss();
+            UpdateOrders();
         }
 
         int autoSaveCounter = 0;
@@ -151,25 +133,51 @@ namespace Practice7
                     {
                         game = loadedGame;
 
+                        if (game.OrdersCompleted == null)
+                        {
+                            game.OrdersCompleted = new List<bool>
+                            {
+                                false,
+                                false,
+                                false,
+                                false,
+                                false
+                            };
+                        }
+
+                        while (game.OrdersCompleted.Count < 5)
+                        {
+                            game.OrdersCompleted.Add(false);
+                        }
+
                         TimeSpan offlineTime = DateTime.Now - game.LastSave;
 
                         double seconds = Math.Max(0, offlineTime.TotalSeconds);
 
                         seconds = Math.Min(seconds, 86400);
 
-                        double offlineIncome = seconds * game.IncomePerSecond;
+                        double offlineIncome = seconds * GetIncome() * GetMultiplier();
 
                         game.Coins += offlineIncome;
+                        game.TotalEarned += offlineIncome;
 
-                        MessageBox.Show("Пока вас не было, черепашки заработали " + Math.Floor(offlineIncome) + " монет!");
+                        CheckOrders();
+
+                        MessageBox.Show("Пока вас не было, черепашки заработали " +
+                            Math.Floor(offlineIncome) + " монет!");
                     }
                 }
-                catch
+                catch (Exception ex)
                 {
-                    MessageBox.Show("Не удалось загрузить сохранение!");
+                    MessageBox.Show("Ошибка загрузки: " + ex.Message);
 
                     game = new GameData();
                 }
+            }
+
+            if (game.BossIndex < bosses.Length && game.BossHealth <= 0)
+            {
+                game.BossHealth = bosses[game.BossIndex].Health;
             }
 
             UpdateInterface();
@@ -194,7 +202,7 @@ namespace Practice7
             return game.AutoLevel * 2
                 + game.TechLevel * 10;
         }
-        private double Multiplier()
+        private double GetMultiplier()
         {
             return 1 + game.EnergyLevel * 0.2
                 + game.SuperLevel * 0.5;
@@ -285,7 +293,7 @@ namespace Practice7
             if (game.Mutagen >= price)
             {
                 game.Mutagen -= price;
-                game.EnergyLevel++; 
+                game.EnergyLevel++;
                 game.UpgradesBought++;
 
                 UpdateInterface();
@@ -296,17 +304,200 @@ namespace Practice7
             }
         }
 
-        Boss[] bosses =
+        private void UpdateBoss()
+        {
+            if (game.BossIndex >= bosses.Length)
             {
-             new Boss("Бибоп", 100, 100, 0, 0),
+                BossNameLabel.Text = "Все боссы побеждены!";
+                BossHealthLabel.Text = "Город спасен!";
 
-             new Boss("Рокстеди", 250, 200, 2, 0),
+                BossProgressBar.Value = 0;
 
-             new Boss("Бакстер Стокман", 500, 350, 5, 0),
+                AttackButton.Enabled = false;
 
-             new Boss("Крэнг", 1000, 500, 10, 0),
+                return;
+            }
 
-             new Boss("Шреддер", 2500, 1000, 20, 1)
-            };
+            Boss boss = bosses[game.BossIndex];
+
+            BossNameLabel.Text = boss.Name;
+
+            BossHealthLabel.Text = "Здоровье: " + game.BossHealth + " / " + boss.Health;
+
+            BossProgressBar.Maximum = boss.Health;
+
+            BossProgressBar.Value = Math.Max(
+                0, Math.Min(
+                    boss.Health, (int)game.BossHealth));
+
+            AttackButton.Enabled = true;
+        }
+
+        private void AttackButton_Click(object sender, EventArgs e)
+        {
+            if (game.BossIndex >= bosses.Length)
+                return;
+
+            double damage = GetClickPower() * GetMultiplier();
+
+            game.BossHealth -= damage;
+
+            if (game.BossHealth < 0)
+            {
+                Boss boss = bosses[game.BossIndex];
+
+                game.Coins += boss.CoinsReward;
+
+                game.Mutagen += boss.MutagenReward;
+
+                game.SuperMutagen += boss.SuperMutagenReward;
+
+                game.BossesDefeated++;
+
+                MessageBox.Show("Вы победили" + boss.Name +
+                    "\nНаграда: " + boss.CoinsReward +
+                    " монет, " + boss.MutagenReward +
+                    " мутагена, " + boss.SuperMutagenReward +
+                    " супер мутагена! "
+                );
+
+                game.BossIndex++;
+
+                if (game.BossIndex < bosses.Length)
+                {
+                    game.BossHealth = bosses[game.BossIndex].Health;
+                }
+            }
+
+            CheckOrders();
+
+            UpdateInterface();
+        }
+
+        private void CheckOrders()
+        {
+            for (int i = 0; i < orders.Length; i++)
+            {
+                if (game.OrdersCompleted[i])
+                    continue;
+
+                bool completed = false;
+
+                switch (i)
+                {
+                    case 0:
+                        completed = game.TotalEarned >= 500;
+                        break;
+
+                    case 1:
+                        completed = game.Clicks >= 100;
+                        break;
+
+                    case 2:
+                        completed = game.BossesDefeated >= 2;
+                        break;
+
+                    case 3:
+                        completed = game.UpgradesBought >= 3;
+                        break;
+
+                    case 4:
+                        completed = game.BossesDefeated >= 5;
+                        break;
+                }
+
+                if (completed)
+                {
+                    game.OrdersCompleted[i] = true;
+
+                    game.Coins += orders[i].RewardCoins;
+                    game.Mutagen += orders[i].RewardMutagen;
+                    game.SuperMutagen += orders[i].RewardSuperMutagen;
+
+                    MessageBox.Show("Заказ выполнен" + orders[i].Name);
+                }
+            }
+            UpdateOrders();
+        }
+
+        private void UpdateOrders()
+        {
+            OrdersListBox.Items.Clear();
+
+            for (int i = 0; i < orders.Length; i++)
+            {
+                string status = game.OrdersCompleted[i]
+                    ? "[Выполнено]"
+                    : "[В процессе]";
+
+                OrdersListBox.Items.Add(orders[i].Name + status);
+            }
+        }
+
+        private void OrderslistBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            int index = OrdersListBox.SelectedIndex;
+            if (index < 0)
+                return;
+
+            DescriptionOrderLabel.Text = orders[index].Description;
+
+            OrderRewardLabel.Text =
+                "Награда" + orders[index].RewardCoins +
+                " монет, " + orders[index].RewardMutagen +
+                " мутагена, " + orders[index].RewardSuperMutagen +
+                " супермутагена ";
+        }
+
+        private void MutagenUpgradeButton_Click(object sender, EventArgs e)
+        {
+            int price = 5 * (game.MutagenLevel + 1);
+
+            if (game.MutagenLevel >= price)
+            {
+                game.Mutagen -= price;
+                game.MutagenLevel++;
+
+                UpdateInterface();
+            }
+            else
+            {
+                MessageBox.Show("Недостаточно мутагена!");
+            }
+        }
+
+        private void SuperUpgradeButton_Click(object sender, EventArgs e)
+        {
+            int price = game.SuperLevel + 1;
+
+            if (game.SuperLevel >= price)
+            {
+                game.SuperMutagen -= price;
+                game.SuperLevel++;
+
+                UpdateInterface();
+            }
+            else
+            {
+                MessageBox.Show("Недостаточно супермутагена!");
+            }
+        }
+
+        private void TurtlePictureBox_Click(object sender, EventArgs e)
+        {
+            double reward = GetClickPower() * GetMultiplier();
+
+            game.Coins += reward;
+            game.TotalEarned += reward;
+            game.Clicks++;
+
+            CheckOrders();
+            UpdateInterface();
+        }
+
+        private void GameForm_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            SaveGame();
+        }
     }
 }
