@@ -30,13 +30,8 @@ namespace Practice7
             player = new SoundPlayer(Properties.Resources.ClickSound);
 
             GameTimer.Interval = 1000;
-        }
-
-        private void TurtlepictureBox_Click(object sender, EventArgs e)
-        {
-            game.Coins += game.ClickPower;
-
-            UpdateInterface();
+            GameTimer.Tick += GameTimer_Tick;
+            GameTimer.Start();
         }
 
         private void TurtlepictureBox_MouseDown(object sender, MouseEventArgs e)
@@ -72,69 +67,6 @@ namespace Practice7
         {
             Button button = (Button)sender;
             button.BackColor = Color.ForestGreen;
-        }
-
-        private void PizzaButton_Click(object sender, EventArgs e)
-        {
-            if (game.Coins >= game.PizzaPrice)
-            {
-                game.Coins -= game.PizzaPrice;
-
-                game.ClickPower += 1;
-
-                game.PizzaLevel++;
-
-                game.PizzaPrice =
-                    (int)(game.PizzaPrice * 1.5);
-
-                UpdateInterface();
-            }
-            else
-            {
-                MessageBox.Show("Недостаточно монет!");
-            }
-        }
-
-        private void TrainingButton_Click(object sender, EventArgs e)
-        {
-            if (game.Coins >= game.TrainingPrice)
-            {
-                game.Coins -= game.TrainingPrice;
-
-                game.IncomePerSecond += 1;
-
-                game.TrainingLevel++;
-
-                game.TrainingPrice =
-                    (int)(game.TrainingPrice * 1.6);
-
-                UpdateInterface();
-            }
-            else
-            {
-                MessageBox.Show("Недостаточно монет!");
-            }
-        }
-
-        private void TechButton_Click(object sender, EventArgs e)
-        {
-            if (game.Coins >= game.TechPrice)
-            {
-                game.Coins -= game.TechPrice;
-
-                game.IncomePerSecond += 5;
-
-                game.TechLevel++;
-
-                game.TechPrice =
-                    (int)(game.TechPrice * 1.7);
-
-                UpdateInterface();
-            }
-            else
-            {
-                MessageBox.Show("Недостаточно монет!");
-            }
         }
 
         private void UpdateInterface()
