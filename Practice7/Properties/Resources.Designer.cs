@@ -22,7 +22,7 @@ namespace Practice7.Properties {
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    internal class Resources {
+    public class Resources {
         
         private static global::System.Resources.ResourceManager resourceMan;
         
@@ -36,7 +36,7 @@ namespace Practice7.Properties {
         ///   Возвращает кэшированный экземпляр ResourceManager, использованный этим классом.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        internal static global::System.Resources.ResourceManager ResourceManager {
+        public static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
                     global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("Practice7.Properties.Resources", typeof(Resources).Assembly);
@@ -51,7 +51,7 @@ namespace Practice7.Properties {
         ///   обращений к ресурсу с помощью этого класса ресурса со строгой типизацией.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        internal static global::System.Globalization.CultureInfo Culture {
+        public static global::System.Globalization.CultureInfo Culture {
             get {
                 return resourceCulture;
             }
@@ -61,20 +61,11 @@ namespace Practice7.Properties {
         }
         
         /// <summary>
-        ///   Поиск локализованного ресурса типа System.IO.UnmanagedMemoryStream, аналогичного System.IO.MemoryStream.
-        /// </summary>
-        internal static System.IO.UnmanagedMemoryStream ClickSound {
-            get {
-                return ResourceManager.GetStream("ClickSound", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Donatello {
+        public static System.Drawing.Bitmap AllCharacters {
             get {
-                object obj = ResourceManager.GetObject("Donatello", resourceCulture);
+                object obj = ResourceManager.GetObject("AllCharacters", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -82,60 +73,9 @@ namespace Practice7.Properties {
         /// <summary>
         ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Leonardo {
+        public static System.Drawing.Bitmap Mutagen {
             get {
-                object obj = ResourceManager.GetObject("Leonardo", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap LeonardoAttack {
-            get {
-                object obj = ResourceManager.GetObject("LeonardoAttack", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap Michelangelo {
-            get {
-                object obj = ResourceManager.GetObject("Michelangelo", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap Pizza {
-            get {
-                object obj = ResourceManager.GetObject("Pizza", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap Raphael {
-            get {
-                object obj = ResourceManager.GetObject("Raphael", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap UjUGoTsQmgsOfGu4sVTbOuBRsure31C5NLbHtXJK37AfldIxHFtWoMpZTpy_LbRn7oHlW6s1CB2RAQu0IoC7861I {
-            get {
-                object obj = ResourceManager.GetObject("UjUGoTsQmgsOfGu4sVTbOuBRsure31C5NLbHtXJK37AfldIxHFtWoMpZTpy_LbRn7oHlW6s1CB2RAQu0I" +
-                        "oC7861I", resourceCulture);
+                object obj = ResourceManager.GetObject("Mutagen", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

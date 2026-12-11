@@ -34,11 +34,15 @@ namespace Practice7
         {
             InitializeComponent();
 
-            TurtlePictureBox.Image = Properties.Resources.Leonardo;
+            TurtlePictureBox.SizeMode = PictureBoxSizeMode.Zoom;
+            BossPictureBox.SizeMode = PictureBoxSizeMode.Zoom;
+            MutagenPictureBox.SizeMode = PictureBoxSizeMode.Zoom;
 
             GameTimer.Interval = 1000;
-            GameTimer.Tick += GameTimer_Tick;
             GameTimer.Start();
+
+            LoadGame();
+            UpdateInterface();
         }
 
         private void UpdateInterface()
@@ -71,12 +75,22 @@ namespace Practice7
             InfoLabLabel.Text = "Уровень мутагенной силы: " + game.MutagenLevel +
                 "\nУровень сверхмутации: " + game.SuperLevel;
 
+            UpgradeInfoLabel.Text = "Уровень: " + game.PizzaLevel + "\n+2 к силе клика";
+            AutoUpgradeInfoLabel.Text = "Уровень: " + game.AutoLevel + "\n+2 монеты в секунду";
+            UpgradeSplinterInfoLabel.Text = "Уровень: " + game.TrainingLevel + "\n+5 к силе клика";
+            TechUpgradeInfoLabel.Text = "Уровень: " + game.TechLevel + "\n+10 монет в секунду";
+            EnergyUpgradeInfoLabel.Text = "Уровень: " + game.EnergyLevel + "\n+20% к общему доходу";
+
+            MutagenUpgradeButton.Text = "Мутагенная сила - " + (5 * (game.MutagenLevel + 1)) + " мутагена";
+            SuperUpgradeButton.Text = "Сверхмутация - " + (game.SuperLevel + 1) + " супермутагена";
+
+            InfoLabLabel.Text = "Мутагенная сила: " + game.MutagenLevel +
+                "\nСверхмутация: " + game.SuperLevel;
+
             UpdateBoss();
             UpdateOrders();
+
         }
-
-        int autoSaveCounter = 0;
-
         private void GameTimer_Tick(object sender, EventArgs e)
         {
             double income = GetIncome() * GetMultiplier();
@@ -89,7 +103,6 @@ namespace Practice7
 
             UpdateInterface();
         }
-
         private void SaveGame()
         {
             game.LastSave = DateTime.Now;
@@ -101,24 +114,8 @@ namespace Practice7
                     WriteIndented = true,
                 }
             );
-
             File.WriteAllText(savePath, json);
         }
-
-        private void SaveButton_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                SaveGame();
-
-                MessageBox.Show("Игра успешно сохранена!");
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Ошибка сохранения" + ex.Message);
-            }
-        }
-
         private void LoadGame()
         {
             if (File.Exists(savePath))
@@ -127,7 +124,7 @@ namespace Practice7
                 {
                     string json = File.ReadAllText(savePath);
 
-                    GameData loadedGame = JsonSerializer.Deserialize<GameData>(json);
+                    GameData? loadedGame = JsonSerializer.Deserialize<GameData>(json);
 
                     if (loadedGame != null)
                     {
@@ -174,22 +171,12 @@ namespace Practice7
                     game = new GameData();
                 }
             }
-
             if (game.BossIndex < bosses.Length && game.BossHealth <= 0)
             {
                 game.BossHealth = bosses[game.BossIndex].Health;
             }
-
             UpdateInterface();
         }
-
-        private void LoadButton_Click(object sender, EventArgs e)
-        {
-            LoadGame();
-
-            MessageBox.Show("Игра загружена!");
-        }
-
         private int GetClickPower()
         {
             return 1
@@ -212,7 +199,6 @@ namespace Practice7
             return (int)Math.Ceiling(basePrice *
                 Math.Pow(multiplier, level));
         }
-
         private void UpgradeButton_Click(object sender, EventArgs e)
         {
             int price = GetUpgradePrice(50, game.PizzaLevel, 1.5);
@@ -230,7 +216,6 @@ namespace Practice7
                 MessageBox.Show("Недостаточно монет!");
             }
         }
-
         private void UpgradeSplinterButton_Click(object sender, EventArgs e)
         {
             int price = GetUpgradePrice(150, game.TrainingLevel, 1.7);
@@ -249,7 +234,6 @@ namespace Practice7
             }
 
         }
-
         private void AutoUpgradeButton_Click(object sender, EventArgs e)
         {
             int price = GetUpgradePrice(300, game.AutoLevel, 1.8);
@@ -267,7 +251,6 @@ namespace Practice7
                 MessageBox.Show("Недостаточно монет!");
             }
         }
-
         private void TechUpgradeButton_Click(object sender, EventArgs e)
         {
             int price = GetUpgradePrice(500, game.TechLevel, 2);
@@ -285,7 +268,6 @@ namespace Practice7
                 MessageBox.Show("Недостаточно монет!");
             }
         }
-
         private void EnergyUpgradeButton_Click(object sender, EventArgs e)
         {
             int price = GetUpgradePrice(10, game.EnergyLevel, 1.5);
@@ -303,7 +285,6 @@ namespace Practice7
                 MessageBox.Show("Недостаточно монет!");
             }
         }
-
         private void UpdateBoss()
         {
             if (game.BossIndex >= bosses.Length)
@@ -332,7 +313,6 @@ namespace Practice7
 
             AttackButton.Enabled = true;
         }
-
         private void AttackButton_Click(object sender, EventArgs e)
         {
             if (game.BossIndex >= bosses.Length)
@@ -354,7 +334,7 @@ namespace Practice7
 
                 game.BossesDefeated++;
 
-                MessageBox.Show("Вы победили" + boss.Name +
+                MessageBox.Show("Вы победили\n" + boss.Name +
                     "\nНаграда: " + boss.CoinsReward +
                     " монет, " + boss.MutagenReward +
                     " мутагена, " + boss.SuperMutagenReward +
@@ -368,12 +348,9 @@ namespace Practice7
                     game.BossHealth = bosses[game.BossIndex].Health;
                 }
             }
-
             CheckOrders();
-
             UpdateInterface();
         }
-
         private void CheckOrders()
         {
             for (int i = 0; i < orders.Length; i++)
@@ -414,12 +391,11 @@ namespace Practice7
                     game.Mutagen += orders[i].RewardMutagen;
                     game.SuperMutagen += orders[i].RewardSuperMutagen;
 
-                    MessageBox.Show("Заказ выполнен" + orders[i].Name);
+                    MessageBox.Show("Заказ выполнен\n" + orders[i].Name);
                 }
             }
             UpdateOrders();
         }
-
         private void UpdateOrders()
         {
             OrdersListBox.Items.Clear();
@@ -433,7 +409,6 @@ namespace Practice7
                 OrdersListBox.Items.Add(orders[i].Name + status);
             }
         }
-
         private void OrderslistBox_SelectedIndexChanged(object sender, EventArgs e)
         {
             int index = OrdersListBox.SelectedIndex;
@@ -448,7 +423,6 @@ namespace Practice7
                 " мутагена, " + orders[index].RewardSuperMutagen +
                 " супермутагена ";
         }
-
         private void MutagenUpgradeButton_Click(object sender, EventArgs e)
         {
             int price = 5 * (game.MutagenLevel + 1);
@@ -465,7 +439,6 @@ namespace Practice7
                 MessageBox.Show("Недостаточно мутагена!");
             }
         }
-
         private void SuperUpgradeButton_Click(object sender, EventArgs e)
         {
             int price = game.SuperLevel + 1;
@@ -482,7 +455,6 @@ namespace Practice7
                 MessageBox.Show("Недостаточно супермутагена!");
             }
         }
-
         private void TurtlePictureBox_Click(object sender, EventArgs e)
         {
             double reward = GetClickPower() * GetMultiplier();
@@ -494,10 +466,45 @@ namespace Practice7
             CheckOrders();
             UpdateInterface();
         }
-
         private void GameForm_FormClosing(object sender, FormClosingEventArgs e)
         {
-            SaveGame();
+            try
+            {
+                SaveGame();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Не удалось сохранить игру: " + ex.Message);
+            }
+        }
+
+        private void SaveButton_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                SaveGame();
+
+                MessageBox.Show("Игра успешно сохранена!");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Ошибка сохранения: " + ex.Message);
+            }
+        }
+
+        private void LoadButton_Click(object sender, EventArgs e)
+        {
+            LoadGame();
+
+            UpdateInterface();
+
+            MessageBox.Show("Игра успешно загружена!");
+        }
+
+        private void AboutButton_Click(object sender, EventArgs e)
+        {
+            AboutForm f = new();
+            f.Show();
         }
     }
 }

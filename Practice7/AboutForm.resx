@@ -117,12 +117,4 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="DescriptionLabel.Text" xml:space="preserve">
-    <value>Жанр: Clicker (кликер)
-
-Цель игры - помочь черепашкам-ниндзя защитить Нью-Йорк, собирая монеты и приобретая различные улучшения
-
-В игре представлены четыре персонажа: Леонардо, Рафаэль, Микеланджело и Донателло
-</value>
-  </data>
 </root>
